@@ -1,0 +1,342 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Cal Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('https://cdn.jsdelivr.net/npm/cal-sans@1.0.1/fonts/webfonts/CalSans-SemiBold.woff2')
+    format('woff2');
+}
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-cal: 'Cal Sans', var(--font-sans);
+
+  --color-paper: #edece2;
+  --color-card: #e8e3d8;
+  --color-ink: #000000;
+  --color-muted: #b5b0a6;
+  --color-quote: #747272;
+
+  --guide-inset: clamp(28px, 4.2vw, 56px);
+
+  /* dashed border controls — match Figma: 18px dash, 6px gap, 1.2px stroke, 20% opacity */
+  --dash-length: 18px;
+  --dash-gap: 6px;
+  --dash-thickness: 1.2px;
+  --dash-color: rgba(115, 115, 115, 0.2);
+}
+
+@layer base {
+  html.lenis {
+    height: auto;
+  }
+
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    @apply m-0 min-h-full overflow-x-hidden bg-paper font-sans text-ink antialiased;
+  }
+}
+
+@layer utilities {
+  .dash-line {
+    flex-shrink: 0;
+    background-repeat: repeat;
+  }
+
+  .dash-line--horizontal {
+    width: 100%;
+    height: var(--dash-thickness);
+    --dash-cycle: calc(var(--dash-length) + var(--dash-gap));
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--dash-color) 0,
+      var(--dash-color) var(--dash-length),
+      transparent var(--dash-length),
+      transparent var(--dash-cycle)
+    );
+    mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.18) 0%,
+      rgba(0, 0, 0, 1) 6.97%,
+      rgba(0, 0, 0, 1) 92.85%,
+      rgba(0, 0, 0, 0.18) 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.18) 0%,
+      rgba(0, 0, 0, 1) 6.97%,
+      rgba(0, 0, 0, 1) 92.85%,
+      rgba(0, 0, 0, 0.18) 100%
+    );
+  }
+
+  .dash-line--vertical {
+    width: var(--dash-thickness);
+    height: 100%;
+    --dash-cycle: calc(var(--dash-length) + var(--dash-gap));
+    background-image: repeating-linear-gradient(
+      180deg,
+      var(--dash-color) 0,
+      var(--dash-color) var(--dash-length),
+      transparent var(--dash-length),
+      transparent var(--dash-cycle)
+    );
+    mask-image: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.18) 0%,
+      rgba(0, 0, 0, 1) 6.97%,
+      rgba(0, 0, 0, 1) 92.85%,
+      rgba(0, 0, 0, 0.18) 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.18) 0%,
+      rgba(0, 0, 0, 1) 6.97%,
+      rgba(0, 0, 0, 1) 92.85%,
+      rgba(0, 0, 0, 0.18) 100%
+    );
+  }
+
+  .site-shell {
+    --guide-inset: clamp(28px, 4.2vw, 56px);
+    position: relative;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: var(--color-paper);
+    transform: translateZ(0);
+  }
+
+  .site-header--previewing {
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  .site-guides {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+  }
+
+  .site-guide {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+
+  .site-guide--left {
+    left: var(--guide-inset);
+  }
+
+  .site-guide--center {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .site-guide--right {
+    right: var(--guide-inset);
+  }
+
+  .logo-title {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 26px;
+    line-height: 20px;
+    letter-spacing: -1.6%;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+
+  .logo-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 11px;
+    line-height: 20px;
+    letter-spacing: 0.15em;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: var(--color-quote);
+    margin-top: 6px;
+  }
+
+  .nav-label {
+    font-size: 26px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: -1.6%;
+  }
+
+  .font-cal {
+    font-family: var(--font-cal);
+  }
+
+  .hero-copy {
+    font-size: 22px;
+    line-height: 25px;
+    font-weight: 400;
+    letter-spacing: 0%;
+    color: var(--color-ink);
+  }
+
+  .project-title {
+    font-size: clamp(30px, 4.6vw, 36px);
+    line-height: 33px;
+    font-weight: 500;
+    letter-spacing: 0em;
+  }
+
+  .project-quote {
+    font-size: 18px;
+    line-height: 33px;
+    font-weight: 400;
+    letter-spacing: 0em;
+    color: var(--color-quote);
+  }
+
+  .loader-cinema {
+    height: 100dvh;
+    width: 100%;
+  }
+
+  .loader-stage {
+    height: 100%;
+    width: 100%;
+    perspective: 1400px;
+  }
+
+  .loader-montage-cut {
+    height: min(58vh, 460px);
+    width: min(78vw, 340px);
+  }
+
+  .loader-stack {
+    transform-style: preserve-3d;
+    height: min(50vh, 400px);
+    width: min(68vw, 280px);
+  }
+
+  .loader-montage-cut,
+  .loader-frame-card {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      0 28px 60px rgba(0, 0, 0, 0.55),
+      0 2px 0 rgba(255, 255, 255, 0.08) inset;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+  }
+
+  .loader-studio {
+    text-shadow: 0 0 60px rgba(255, 255, 255, 0.15);
+  }
+
+  .loader-frame-card--bw img {
+    filter: grayscale(1) contrast(1.15) brightness(0.92);
+  }
+
+  .loader-frame-card--sepia img {
+    filter: sepia(0.45) contrast(1.08) brightness(0.95);
+  }
+
+  .loader-frame-card--color img {
+    filter: contrast(1.05) saturate(1.08);
+  }
+
+  .loader-letterbox {
+    transform-origin: center center;
+  }
+
+  .loader-vignette {
+    background: radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
+  }
+
+  .loader-strobe {
+    background: rgba(237, 236, 226, 0.95);
+    mix-blend-mode: soft-light;
+  }
+
+  .loader-grain-cinema {
+    opacity: 0.18;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+    animation: loader-grain 0.5s steps(2) infinite;
+  }
+
+  @keyframes loader-grain {
+    0% {
+      transform: translate(0, 0);
+    }
+    100% {
+      transform: translate(-3%, 2%);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .site-shell {
+      --guide-inset: 16px;
+    }
+
+    .logo-title {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-size: 9px;
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    .nav-label {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .hero-copy {
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .project-title {
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .project-quote {
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .loader-montage-cut {
+      height: min(44vh, 320px);
+      width: min(82vw, 260px);
+    }
+
+    .loader-stack {
+      height: min(40vh, 280px);
+      width: min(72vw, 220px);
+    }
+
+    .loader-letterbox {
+      height: 8vh !important;
+    }
+  }
+}
